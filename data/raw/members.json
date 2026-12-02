@@ -7533,29 +7533,6 @@
   ]
  },
  {
-  "bioguideId": "H001082",
-  "chamber": "house",
-  "district": 1,
-  "firstName": "Kevin",
-  "lastName": "Hern",
-  "name": "Kevin Hern",
-  "party": "Republican",
-  "photoUrl": "https://unitedstates.github.io/images/congress/225x275/H001082.jpg",
-  "state": "OK",
-  "terms": [
-   {
-    "caucus": null,
-    "district": 1,
-    "end": "2027-01-03",
-    "party": "Republican",
-    "partyAffiliations": null,
-    "start": "2025-01-03",
-    "state": "OK",
-    "type": "rep"
-   }
-  ]
- },
- {
   "bioguideId": "L000491",
   "chamber": "house",
   "district": 3,
@@ -7573,6 +7550,29 @@
     "party": "Republican",
     "partyAffiliations": null,
     "start": "2025-01-03",
+    "state": "OK",
+    "type": "rep"
+   }
+  ]
+ },
+ {
+  "bioguideId": "T000493",
+  "chamber": "house",
+  "district": 1,
+  "firstName": "Mark",
+  "lastName": "Tedford",
+  "name": "Kevin Hern",
+  "party": "Republican",
+  "photoUrl": "https://unitedstates.github.io/images/congress/225x275/T000493.jpg",
+  "state": "OK",
+  "terms": [
+   {
+    "caucus": null,
+    "district": 1,
+    "end": "2027-01-03",
+    "party": "Republican",
+    "partyAffiliations": null,
+    "start": "2026-11-30",
     "state": "OK",
     "type": "rep"
    }
@@ -10772,6 +10772,16 @@
     "start": "2025-01-21",
     "state": "FL",
     "type": "sen"
+   },
+   {
+    "caucus": null,
+    "district": null,
+    "end": "2029-01-03",
+    "party": "Republican",
+    "partyAffiliations": null,
+    "start": "2026-11-04",
+    "state": "FL",
+    "type": "sen"
    }
   ]
  },
@@ -11985,7 +11995,7 @@
    {
     "caucus": null,
     "district": null,
-    "end": "2026-11-03",
+    "end": "2026-12-15",
     "party": "Republican",
     "partyAffiliations": null,
     "start": "2025-01-21",
@@ -12054,10 +12064,43 @@
    {
     "caucus": null,
     "district": null,
-    "end": "2027-01-03",
+    "end": "2026-11-30",
     "party": "Republican",
     "partyAffiliations": null,
     "start": "2026-03-24",
+    "state": "OK",
+    "type": "sen"
+   }
+  ]
+ },
+ {
+  "bioguideId": "H001082",
+  "chamber": "senate",
+  "district": null,
+  "firstName": "Kevin",
+  "lastName": "Hern",
+  "name": "Kevin Hern",
+  "party": "Republican",
+  "photoUrl": "https://unitedstates.github.io/images/congress/225x275/H001082.jpg",
+  "state": "OK",
+  "terms": [
+   {
+    "caucus": null,
+    "district": 1,
+    "end": "2026-11-30",
+    "party": "Republican",
+    "partyAffiliations": null,
+    "start": "2025-01-03",
+    "state": "OK",
+    "type": "rep"
+   },
+   {
+    "caucus": null,
+    "district": null,
+    "end": "2027-01-03",
+    "party": "Republican",
+    "partyAffiliations": null,
+    "start": "2026-11-30",
     "state": "OK",
     "type": "sen"
    }
