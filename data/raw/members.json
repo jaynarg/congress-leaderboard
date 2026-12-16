@@ -11982,6 +11982,29 @@
   ]
  },
  {
+  "bioguideId": "B000944",
+  "chamber": "senate",
+  "district": null,
+  "firstName": "Sherrod",
+  "lastName": "Brown",
+  "name": "Sherrod Brown",
+  "party": "Democrat",
+  "photoUrl": "https://unitedstates.github.io/images/congress/225x275/B000944.jpg",
+  "state": "OH",
+  "terms": [
+   {
+    "caucus": null,
+    "district": null,
+    "end": "2029-01-03",
+    "party": "Democrat",
+    "partyAffiliations": null,
+    "start": "2026-12-15",
+    "state": "OH",
+    "type": "sen"
+   }
+  ]
+ },
+ {
   "bioguideId": "H001104",
   "chamber": "senate",
   "district": null,
