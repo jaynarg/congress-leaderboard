@@ -1,40 +1,51 @@
-# Congress Legislative Leaderboard
+# What Congress Does
 
-Tracks legislative activity for every member of the current Congress: bills sponsored and
-cosponsored, how far they advanced, and cross-party cosponsorship.
+**Live site: [what-congress-does.vercel.app](https://what-congress-does.vercel.app/)**
 
-## Phase 1: data pipeline (this commit)
+Elected officials file thousands of bills, and few become law. This site follows the 119th Congress: which laws have been enacted, which bills are moving, and who is writing them. It covers more than 20,000 bills and resolutions, and every member who has served this Congress, and it updates nightly.
 
-A GitHub Action runs nightly at 3 a.m. Pacific. It:
+## What you can do
 
-1. Loads every member who served in the 119th Congress from
-   [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators).
-2. Pulls the full bill index for all 8 bill types from the Congress.gov API.
-3. Fetches details (sponsor, cosponsors, CRS summaries, actions) for every bill that is new or
-   has changed since the last run. Ranked types (HR, S, HJRES, SJRES) go first.
-4. Commits updated JSON to `data/`.
+- **Browse enacted laws** by policy area, bipartisan support, and time to enactment
+- **See what's moving**: bills that recently cleared committee, passed a chamber, or were signed
+- **Compare members** on bills sponsored, how far those bills got, and how often they write with the other party
+- **Look up a legislator** to see their bills and who they work with across the aisle
 
-The first run cannot finish the full backfill within GitHub's 6-hour limit. It saves progress
-and the next run picks up where it left off; expect a few nights (or trigger extra runs
-manually). After that, nightly runs take minutes.
+## How it works
 
-## Data layout
+A GitHub Action runs every night and:
 
-- `data/raw/members.json`: members, terms, party/caucus history, photo URLs
-- `data/raw/bills/<type>/<number>.json`: one file per bill
-- `data/state/fetch_state.json`: change-detection checkpoint (don't edit)
-- `data/state/last_run.json`: summary of the most recent run (`upToDate` shows backfill status)
+1. Pulls new and changed bills from the Congress.gov API
+2. Uses Claude to write a short, neutral summary of bills that don't have an official one yet
+3. Rebuilds the site's data and commits it, which keeps the live site current
 
-## Setup
+The pipeline is Python. The site is plain HTML, CSS, and JavaScript reading static JSON, with no framework, database, or server to maintain.
 
-1. Get a free API key at https://api.congress.gov/sign-up/
-2. In the repo: Settings → Secrets and variables → Actions → New repository secret.
-   Name: `CONGRESS_API_KEY`
-3. Actions tab → "Update Congress data" → Run workflow.
+## About the AI summaries
 
-## Tuning
+The Congressional Research Service writes the official bill summaries, but they can take months, and many bills never get one. Claude fills the gap from the bill text alone, under instructions to describe what a bill would do and nothing about its merits. Each one is labeled as AI-written, and the official summary replaces it once published.
 
-Environment variables (set in the workflow's `env:` block):
+So far that's about 14,600 summaries for roughly $15 in API costs, using Claude Haiku and batch processing. A spending cap is built in.
 
-- `RUN_BUDGET_MINUTES` (default 320): stop fetching after this long so progress can be committed
-- `MAX_CALLS_PER_HOUR` (default 4500): stays under Congress.gov's 5,000/hour limit
+## Judgment calls
+
+- **"Bipartisan" is a strict test.** A bill counts only if a member of the other party's caucus signed on at introduction, not later.
+- **Symbolic resolutions aren't ranked**, so commemorative measures don't inflate anyone's total.
+- **The House and Senate are ranked separately**, because the jobs aren't comparable.
+- **Bills folded into larger packages are undercounted.** If a bill's text becomes law inside a spending bill, the original gets no credit here.
+
+The [methodology page](https://what-congress-does.vercel.app/methodology.html) has the full definitions and known limits.
+
+## Running it yourself
+
+To preview the site locally, clone the repo and run `python -m http.server` in its root folder, then open `http://localhost:8000`.
+
+To run the pipeline in your own fork, add two repository secrets: `CONGRESS_API_KEY` ([free from Congress.gov](https://api.congress.gov/sign-up/)) and `ANTHROPIC_API_KEY`. Then start "Update Congress data" from the Actions tab. The first full load takes several nightly runs because of API rate limits.
+
+Settings, including which Congress to track, are in `pipeline/config.py`. Summary settings, including the spending cap, are at the top of `pipeline/summarize.py`.
+
+## Sources
+
+Bill data is from the Congress.gov API and govinfo. Member data and photos are from [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators).
+
+Built by [Jay Nargundkar](https://github.com/jaynarg).
