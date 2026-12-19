@@ -1,11 +1,11 @@
 {
- "apiCalls": 1966,
+ "apiCalls": 2509,
  "billsFailed": 0,
- "billsFetched": 614,
- "billsInIndex": 20968,
+ "billsFetched": 700,
+ "billsInIndex": 20994,
  "billsRemaining": 0,
  "congress": 119,
- "finishedAt": "2026-12-18T16:39:18+00:00",
- "startedAt": "2026-12-18T15:58:52+00:00",
+ "finishedAt": "2026-12-19T15:56:59+00:00",
+ "startedAt": "2026-12-19T15:15:06+00:00",
  "upToDate": true
 }
