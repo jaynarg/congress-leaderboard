@@ -1,10 +1,10 @@
 {
  "batchId": null,
  "errors": 0,
- "insufficientText": 545,
+ "insufficientText": 550,
  "pending": {},
- "spendUsd": 15.1162,
+ "spendUsd": 15.1598,
  "submittedAt": null,
- "summarized": 14728,
- "updatedAt": "2026-12-23T18:00:23+00:00"
+ "summarized": 14761,
+ "updatedAt": "2026-12-24T17:32:25+00:00"
 }
